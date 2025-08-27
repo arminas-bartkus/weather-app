@@ -1,0 +1,16 @@
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    display: flex;
+}
+
+.label-input-div {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+}
