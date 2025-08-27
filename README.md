@@ -1,3 +1,2 @@
-# to-do-list
-
-Template repo for setting up basic webpack config
+# weather-app
+An Odin Project using Web APIs to retrieve and display data from web servers
