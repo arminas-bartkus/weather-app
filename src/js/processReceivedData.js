@@ -9,7 +9,17 @@ export default function (APIweatherData) {
   const resolvedLocation = APIweatherData.resolvedAddress;
   const sunriseTime = APIweatherData.currentConditions.sunrise;
   const sunsetTime = APIweatherData.currentConditions.sunset;
-  
-  console.log(APIweatherData);
-  displayWeatherData();
+
+  const retrievedData = {
+    weatherDescription,
+    currentConditions,
+    actualTemp,
+    feelsLike,
+    humidity,
+    resolvedLocation,
+    sunriseTime,
+    sunsetTime,
+  };
+
+  displayWeatherData(retrievedData);
 }
