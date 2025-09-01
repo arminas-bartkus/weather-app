@@ -1,4 +1,9 @@
 import convertTemp from "./convertTemp.js";
+import sunnyCloud from "../icons/sun-cloud.svg";
+import rain from "../icons/rain.svg";
+import snow from "../icons/snow.svg";
+import sun from "../icons/sun.svg";
+import thunder from "../icons/thunder.svg";
 
 export default function (dataObject) {
   const displayDiv = document.querySelector(".displayDiv");
@@ -12,8 +17,7 @@ export default function (dataObject) {
   const resolvedLocationDiv = document.createElement("div");
   const sunriseTimeDiv = document.createElement("div");
   const sunsetTimeDiv = document.createElement("div");
-
-  let tempIsF = true;
+  const iconImg = document.createElement("img");
 
   weatherDescriptionDiv.innerText = dataObject.weatherDescription;
   currentConditionsDiv.innerText = dataObject.currentConditions;
@@ -32,6 +36,7 @@ export default function (dataObject) {
   resolvedLocationDiv.classList.add("resolvedLocation");
   sunriseTimeDiv.classList.add("sunriseTime");
   sunsetTimeDiv.classList.add("sunsetTime");
+  iconImg.classList.add("icon");
 
   displayDiv.appendChild(weatherDescriptionDiv);
   displayDiv.appendChild(currentConditionsDiv);
@@ -41,6 +46,39 @@ export default function (dataObject) {
   displayDiv.appendChild(resolvedLocationDiv);
   displayDiv.appendChild(sunriseTimeDiv);
   displayDiv.appendChild(sunsetTimeDiv);
+
+  const icon = dataObject.icon;
+
+  if (
+    icon === "snow" ||
+    icon === "snow-showers-day" ||
+    icon === "snow-showers-night"
+  ) {
+    iconImg.src = snow;
+  } else if (
+    icon === "rain" ||
+    icon === "fog" ||
+    icon === "showers-day" ||
+    icon === "showers-night"
+  ) {
+    iconImg.src = rain;
+  } else if (
+    icon === "cloudy" ||
+    icon === "partly-cloudy-day" ||
+    icon === "partly-cloudy-night"
+  ) {
+    iconImg.src = sunnyCloud;
+  } else if (icon === "clear-day" || icon === "clear-night") {
+    iconImg.src = sun;
+  } else if (
+    icon === "thunder-rain" ||
+    icon === "thunder-showers-day" ||
+    icon === "thunder-showers-night"
+  ) {
+    iconImg.src = thunder;
+  }
+
+  displayDiv.appendChild(iconImg);
 
   convertTempBtn.addEventListener("click", function () {
     convertTemp(dataObject);
