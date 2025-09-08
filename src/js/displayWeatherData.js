@@ -105,11 +105,11 @@ export default function (dataObject) {
     icon === "thunder-showers-night"
   ) {
     iconImg.src = thunder;
-  }
+  };
 
   convertTempBtn.classList.add("convertTempBtn");
 
   convertTempBtn.addEventListener("click", function () {
     convertTemp(dataObject);
   });
-}
+};

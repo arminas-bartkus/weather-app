@@ -20,5 +20,5 @@ export default async function () {
     processReceivedData(weatherData);
   } catch (error) {
     console.error(error.message);
-  }
-}
+  };
+};

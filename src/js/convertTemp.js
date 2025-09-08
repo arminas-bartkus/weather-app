@@ -18,6 +18,6 @@ export default function convertTemp(dataObject) {
     dataObject.feelsLike = (dataObject.feelsLike * 1.8 + 32).toFixed(1);
     actualTempDiv.innerText = `${dataObject.actualTemp}°F`;
     feelsLikeDiv.innerText = `Feels like ${dataObject.feelsLike}°F`;
-  }
+  };
   return { dataObject };
-}
+};
