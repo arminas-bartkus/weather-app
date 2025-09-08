@@ -7,7 +7,13 @@ import thunder from "../icons/thunder.svg";
 
 export default function (dataObject) {
   const displayDiv = document.querySelector(".displayDiv");
-  const convertTempBtn = document.querySelector(".convertTemp");
+  const convertTempBtn = document.createElement("button");
+  convertTempBtn.classList.add("convertTemp");
+  const imgDiv = document.querySelector(".imgDiv");
+
+  const mainDisplayDiv = document.createElement("div");
+  const sunRiseSunSetDiv = document.createElement("div");
+  const tempAndHumidityDiv = document.createElement("div");
 
   const weatherDescriptionDiv = document.createElement("div");
   const currentConditionsDiv = document.createElement("div");
@@ -19,12 +25,31 @@ export default function (dataObject) {
   const sunsetTimeDiv = document.createElement("div");
   const iconImg = document.createElement("img");
 
+  mainDisplayDiv.appendChild(resolvedLocationDiv);
+  mainDisplayDiv.appendChild(currentConditionsDiv);
+  mainDisplayDiv.appendChild(weatherDescriptionDiv);
+
+  tempAndHumidityDiv.appendChild(feelsLikeDiv);
+  tempAndHumidityDiv.appendChild(humidityDiv);
+
+  sunRiseSunSetDiv.appendChild(sunriseTimeDiv);
+  sunRiseSunSetDiv.appendChild(sunsetTimeDiv);
+
+  let isFirstCycle = true;
+
+  if (isFirstCycle) {
+    convertTempBtn.innerText = "°C";
+    isFirstCycle = false;
+    dataObject.actualTemp = ((dataObject.actualTemp - 32) / 1.8).toFixed(1);
+    dataObject.feelsLike = ((dataObject.feelsLike - 32) / 1.8).toFixed(1);
+  }
+
   weatherDescriptionDiv.innerText = dataObject.weatherDescription;
   currentConditionsDiv.innerText = dataObject.currentConditions;
-  actualTempDiv.innerText = `${dataObject.actualTemp}°F`;
-  feelsLikeDiv.innerText = `${dataObject.feelsLike}°F`;
-  humidityDiv.innerText = `${dataObject.humidity}%`;
-  resolvedLocationDiv.innerText = `In ${dataObject.resolvedLocation} right now`;
+  actualTempDiv.innerText = `${dataObject.actualTemp}°C`;
+  feelsLikeDiv.innerText = `Feels like ${dataObject.feelsLike}°C`;
+  humidityDiv.innerText = `Humidity: ${dataObject.humidity}%`;
+  resolvedLocationDiv.innerText = `In ${dataObject.resolvedLocation} right now:`;
   sunriseTimeDiv.innerText = `Sunrise: ${dataObject.sunriseTime}`;
   sunsetTimeDiv.innerText = `Sunset: ${dataObject.sunsetTime}`;
 
@@ -38,15 +63,19 @@ export default function (dataObject) {
   sunsetTimeDiv.classList.add("sunsetTime");
   iconImg.classList.add("icon");
 
-  displayDiv.appendChild(weatherDescriptionDiv);
-  displayDiv.appendChild(currentConditionsDiv);
-  displayDiv.appendChild(actualTempDiv);
-  displayDiv.appendChild(feelsLikeDiv);
-  displayDiv.appendChild(humidityDiv);
-  displayDiv.appendChild(resolvedLocationDiv);
-  displayDiv.appendChild(sunriseTimeDiv);
-  displayDiv.appendChild(sunsetTimeDiv);
+  mainDisplayDiv.classList.add("mainDisplayDiv");
+  tempAndHumidityDiv.classList.add("tempAndHumidityDiv");
+  sunRiseSunSetDiv.classList.add("sunRiseSunSetDiv");
 
+  imgDiv.classList.add("iconImg");
+  imgDiv.appendChild(iconImg);
+  imgDiv.appendChild(actualTempDiv);
+
+  imgDiv.appendChild(convertTempBtn);
+
+  displayDiv.appendChild(mainDisplayDiv);
+  displayDiv.appendChild(tempAndHumidityDiv);
+  displayDiv.appendChild(sunRiseSunSetDiv);
   const icon = dataObject.icon;
 
   if (
@@ -78,16 +107,9 @@ export default function (dataObject) {
     iconImg.src = thunder;
   }
 
-  displayDiv.appendChild(iconImg);
+  convertTempBtn.classList.add("convertTempBtn");
 
   convertTempBtn.addEventListener("click", function () {
     convertTemp(dataObject);
-    if (convertTempBtn.innerText === "°F") {
-      actualTempDiv.innerText = `${dataObject.actualTemp}°F`;
-      feelsLikeDiv.innerText = `${dataObject.feelsLike}°F`;
-    } else {
-      actualTempDiv.innerText = `${dataObject.actualTemp}°C`;
-      feelsLikeDiv.innerText = `${dataObject.feelsLike}°C`;
-    }
   });
 }

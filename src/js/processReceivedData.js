@@ -10,8 +10,11 @@ export default function (APIweatherData) {
   const sunriseTime = APIweatherData.currentConditions.sunrise;
   const sunsetTime = APIweatherData.currentConditions.sunset;
   const icon = APIweatherData.currentConditions.icon;
+  
+  let tempUnit = "C";
 
-  const retrievedData = {
+  let retrievedData = {};
+  retrievedData = {
     weatherDescription,
     currentConditions,
     actualTemp,
@@ -21,6 +24,7 @@ export default function (APIweatherData) {
     sunriseTime,
     sunsetTime,
     icon,
+    tempUnit,
   };
 
   displayWeatherData(retrievedData);
